@@ -15,6 +15,8 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -130,6 +132,17 @@ public class GlobalExceptionHandler {
 			HttpServletRequest request) {
 
 		return build(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Tipo de contenido no soportado", request, null);
+	}
+
+	@ExceptionHandler(BadCredentialsException.class)
+	public ResponseEntity<ApiError> handleBadCredentials(BadCredentialsException exception, HttpServletRequest request) {
+		return build(HttpStatus.UNAUTHORIZED, "Credenciales inválidas", request, null);
+	}
+
+	@ExceptionHandler(InsufficientAuthenticationException.class)
+	public ResponseEntity<ApiError> handleUnauthenticated(
+			InsufficientAuthenticationException exception, HttpServletRequest request) {
+		return build(HttpStatus.UNAUTHORIZED, safeMessageForStatus(HttpStatus.UNAUTHORIZED), request, null);
 	}
 
 	@ExceptionHandler(EmailAlreadyExistsException.class)

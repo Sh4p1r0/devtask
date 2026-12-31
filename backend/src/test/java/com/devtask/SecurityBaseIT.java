@@ -102,8 +102,9 @@ class SecurityBaseIT {
 		mockMvc.perform(post("/api/v1/auth/login")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("{}"))
-			.andExpect(status().isNotFound())
-			.andExpect(jsonPath("$.status").value(404));
+			.andExpect(status().isBadRequest())
+			.andExpect(jsonPath("$.status").value(400))
+			.andExpect(jsonPath("$.fieldErrors.length()").value(2));
 	}
 
 	@Test

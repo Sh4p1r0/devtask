@@ -1,3 +1,8 @@
+app:
+  jwt:
+    # TEST-ONLY: clave sintética exclusiva de este perfil.
+    secret: "test-only-devtask-synthetic-key-for-jwt-tests-00000000000000000000"
+
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/devtask_test

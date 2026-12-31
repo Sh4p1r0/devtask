@@ -1,5 +1,6 @@
 package com.devtask.repository;
 
+import java.util.Optional;
 import java.util.UUID;
 
 import com.devtask.entity.User;
@@ -11,5 +12,8 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
 	@Query("select count(u) > 0 from User u where lower(u.email) = :email")
 	boolean existsByNormalizedEmail(@Param("email") String email);
+
+	@Query("select u from User u where lower(u.email) = :email")
+	Optional<User> findByNormalizedEmail(@Param("email") String email);
 
 }

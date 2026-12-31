@@ -6,10 +6,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import org.hibernate.validator.constraints.CodePointLength;
-import tools.jackson.core.JsonParser;
-import tools.jackson.core.JsonToken;
-import tools.jackson.databind.DeserializationContext;
-import tools.jackson.databind.ValueDeserializer;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 public record RegisterRequest(
@@ -40,17 +36,6 @@ public record RegisterRequest(
 	@Override
 	public String toString() {
 		return "RegisterRequest[redacted]";
-	}
-
-	// Jackson convierte números y booleanos a String por defecto.
-	public static final class StrictString extends ValueDeserializer<String> {
-		@Override
-		public String deserialize(JsonParser parser, DeserializationContext context) {
-			if (!parser.hasToken(JsonToken.VALUE_STRING)) {
-				return context.reportInputMismatch(String.class, "Se requiere una cadena de texto");
-			}
-			return parser.getString();
-		}
 	}
 
 }

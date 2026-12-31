@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -66,6 +67,11 @@ public class User {
 
 	public String getEmail() {
 		return email;
+	}
+
+	@JsonIgnore
+	public String passwordHash() {
+		return passwordHash;
 	}
 
 	public Instant getCreatedAt() {

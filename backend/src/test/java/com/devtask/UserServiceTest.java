@@ -19,6 +19,7 @@ import com.devtask.dto.RegisterRequest;
 import com.devtask.entity.User;
 import com.devtask.exception.GlobalExceptionHandler;
 import com.devtask.repository.UserRepository;
+import com.devtask.service.AuthService;
 import com.devtask.service.UserService;
 import org.hibernate.exception.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
@@ -41,7 +42,7 @@ class UserServiceTest {
 	private final UserRepository users = mock(UserRepository.class);
 	private final PasswordEncoder encoder = new SecurityConfig().passwordEncoder();
 	private final UserService service = new UserService(users, encoder);
-	private final MockMvc mvc = MockMvcBuilders.standaloneSetup(new AuthController(service))
+	private final MockMvc mvc = MockMvcBuilders.standaloneSetup(new AuthController(service, mock(AuthService.class)))
 		.setControllerAdvice(new GlobalExceptionHandler())
 		.build();
 

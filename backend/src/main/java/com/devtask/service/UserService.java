@@ -1,6 +1,7 @@
 package com.devtask.service;
 
 import java.sql.SQLException;
+import java.util.UUID;
 
 import com.devtask.dto.RegisterRequest;
 import com.devtask.dto.UserResponse;
@@ -10,6 +11,7 @@ import com.devtask.mapper.UserMapper;
 import com.devtask.repository.UserRepository;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,6 +47,13 @@ public class UserService {
 			}
 			throw exception;
 		}
+	}
+
+	@Transactional(readOnly = true)
+	public UserResponse profile(UUID userId) {
+		return users.findById(userId)
+			.map(UserMapper::toResponse)
+			.orElseThrow(() -> new InsufficientAuthenticationException("No autenticado o token inválido"));
 	}
 
 	private static boolean isDuplicateEmail(DataIntegrityViolationException exception) {
