@@ -1,6 +1,8 @@
 package com.devtask.exception;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,12 +36,12 @@ public class GlobalExceptionHandler {
 			MethodArgumentNotValidException exception,
 			HttpServletRequest request) {
 
-		List<ApiError.FieldError> fieldErrors = exception.getBindingResult()
-			.getFieldErrors()
-			.stream()
-			.map(error -> new ApiError.FieldError(error.getField(), safeMessage(error.getDefaultMessage())))
-			.toList();
-		return build(HttpStatus.BAD_REQUEST, "Error de validación", request, fieldErrors);
+		Map<String, ApiError.FieldError> fieldErrors = new LinkedHashMap<>();
+		for (var error : exception.getBindingResult().getFieldErrors()) {
+			fieldErrors.putIfAbsent(error.getField(),
+					new ApiError.FieldError(error.getField(), safeMessage(error.getDefaultMessage())));
+		}
+		return build(HttpStatus.BAD_REQUEST, "Error de validación", request, List.copyOf(fieldErrors.values()));
 	}
 
 	@ExceptionHandler(HandlerMethodValidationException.class)
@@ -128,6 +130,14 @@ public class GlobalExceptionHandler {
 			HttpServletRequest request) {
 
 		return build(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Tipo de contenido no soportado", request, null);
+	}
+
+	@ExceptionHandler(EmailAlreadyExistsException.class)
+	public ResponseEntity<ApiError> handleEmailAlreadyExists(
+			EmailAlreadyExistsException exception,
+			HttpServletRequest request) {
+
+		return build(HttpStatus.CONFLICT, exception.getMessage(), request, null);
 	}
 
 	@ExceptionHandler(DataIntegrityViolationException.class)
