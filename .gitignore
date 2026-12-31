@@ -1,0 +1,36 @@
+# Backend build
+backend/target/
+
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Environment and local secrets
+.env
+.env.*
+application-local.yml
+**/application-local.yml
+
+# IDEs and editors
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+*.rej
+*.swp
+*~
+.tmp/
+tmp/
+
+# Operating system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
